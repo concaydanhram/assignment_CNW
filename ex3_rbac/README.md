@@ -86,10 +86,10 @@ Frontend chỉ có một chỗ cấu hình là hằng `API_BASE` trong `frontend
 GitHub Pages chỉ phục vụ file tĩnh, nên Backend cần chạy ở một nơi khác, ví dụ Render.
 
 1. MongoDB Atlas: vào **Network Access** và thêm `0.0.0.0/0` (Render không có IP cố định).
-2. Render: tạo Web Service từ repository này.
+2. Render: chọn **New → Blueprint** và chọn repository này. Render đọc file `render.yaml` ở thư mục gốc repository rồi tạo Web Service:
    - **Root Directory:** `ex3_rbac/backend`
    - **Build Command:** `npm install`
    - **Start Command:** `npm start`
-3. Khai báo các biến môi trường trên Render: `MONGODB_URI`, `JWT_SECRET`, `ACCESS_TOKEN_TTL=3600` và `CORS_ORIGINS=https://hoangblmixi.id.vn,http://127.0.0.1:5500,http://localhost:5500`. Không cần đặt `PORT` vì Render tự cấp.
+3. Render chỉ hỏi giá trị `MONGODB_URI`, vì `render.yaml` đã khai báo sẵn các biến còn lại: `JWT_SECRET` (Render tự sinh), `ACCESS_TOKEN_TTL=3600` và `CORS_ORIGINS=https://hoangblmixi.id.vn,http://127.0.0.1:5500,http://localhost:5500`. Không cần đặt `PORT` vì Render tự cấp.
 4. Chạy seed một lần từ máy local, với `MONGODB_URI` trỏ tới Atlas và `SEED_PASSWORD` là mật khẩu riêng (không dùng mật khẩu mặc định cho bản online): `node seed.js`.
 5. Đổi `API_BASE` trong `frontend/index.html` thành URL Render, rồi đẩy lên để GitHub Pages cập nhật.
