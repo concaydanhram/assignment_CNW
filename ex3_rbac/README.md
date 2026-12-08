@@ -5,6 +5,7 @@ Bài tập IT4409. Backend: Node.js, Express 5, MongoDB/Mongoose, bcryptjs, json
 | Thành phần | Đường dẫn |
 | --- | --- |
 | Frontend (GitHub Pages, tên miền trong `CNAME`) | `https://hoangblmixi.id.vn/ex3_rbac/frontend/` |
+| Backend online (Render, MongoDB Atlas) | `https://ex3-rbac-20235332.onrender.com/api/v1` |
 | Backend ở máy local | `http://localhost:3001/api/v1` |
 | Postman collection T01–T24 | `postman/Ex3-RBAC.postman_collection.json` |
 
@@ -78,8 +79,8 @@ Repository đã có `CNAME`, nên mọi file trên nhánh GitHub Pages được 
 
 Frontend chỉ có một chỗ cấu hình là hằng `API_BASE` trong `frontend/index.html`:
 
-- Để `http://localhost:3001/api/v1` thì trang online gọi Backend đang chạy ở máy bạn. Chrome cho phép trang HTTPS gọi `http://localhost`, và có thể hỏi quyền truy cập mạng cục bộ ở lần đầu.
-- Khi đã có Backend online, đổi thành `https://<backend>/api/v1` rồi đẩy lại.
+- Hiện tại `API_BASE` là `https://ex3-rbac-20235332.onrender.com/api/v1` (Backend trên Render).
+- Muốn chạy Frontend với Backend ở máy local thì đổi lại thành `http://localhost:3001/api/v1` và mở bằng Live Server.
 
 ### Backend: Render (Web Service) và MongoDB Atlas
 
